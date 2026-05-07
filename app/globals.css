@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ── Base resets ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Prevent horizontal scroll on mobile */
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #FAF8F5;
+  color: #111111;
+  font-family: "Inter", system-ui, sans-serif;
+  /* Prevent horizontal scroll and overflowing children */
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+/* ── Selection highlight ─────────────────────────────────── */
+::selection {
+  background: #C8946A;
+  color: #ffffff;
+}
+
+/* ── Skeleton shimmer ────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #F5F0EA 25%,
+    #EDE5DC 50%,
+    #F5F0EA 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Core keyframes ──────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heroTextIn {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes heroImageIn {
+  from { opacity: 0; transform: translateX(40px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* Quote float animation */
+@keyframes quoteFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* Subtle shimmer on quote mark */
+@keyframes quoteGlow {
+  0%, 100% { opacity: 0.15; }
+  50%       { opacity: 0.30; }
+}
+
+/* Page entrance */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Pulse dot */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* Instagram gradient ring spin */
+@keyframes igRingSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Animation utility classes ───────────────────────────── */
+.animate-fade-up    { animation: fadeUp    0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in    { animation: fadeIn    0.45s ease both; }
+.animate-fade-left  { animation: fadeLeft  0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-right { animation: fadeRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-scale-in   { animation: scaleIn   0.4s  cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-page-in    { animation: pageIn    0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ── Stagger delays ──────────────────────────────────────── */
+.delay-75  { animation-delay:  75ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-250 { animation-delay: 250ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+
+/* ── Nav underline grow from center ──────────────────────── */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  right: 50%;
+  height: 1.5px;
+  background: #C8946A;
+  transition: left 0.25s ease, right 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  left: 0;
+  right: 0;
+}
+
+/* ── Card image zoom ─────────────────────────────────────── */
+.card-img-wrap {
+  overflow: hidden;
+}
+.card-img-wrap img {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.card-img-wrap:hover img {
+  transform: scale(1.06);
+}
+
+/* ── Rich text description ───────────────────────────────── */
+.rich-text h1, .rich-text h2, .rich-text h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 0.5em;
+}
+.rich-text p {
+  color: #6B6558;
+  line-height: 1.75;
+  margin-bottom: 1em;
+}
+.rich-text strong { color: #111111; font-weight: 600; }
+.rich-text em     { font-style: italic; color: #C8946A; }
+.rich-text ul     { list-style: disc; padding-left: 1.5em; margin-bottom: 1em; }
+.rich-text li     { color: #6B6558; line-height: 1.7; margin-bottom: 0.25em; }
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #F5F0EA; }
+::-webkit-scrollbar-thumb { background: #C8B8AA; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #C8946A; }
+
+/* Dark scrollbar for VideoModal description */
+.custom-scrollbar::-webkit-scrollbar       { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 2px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #d97706; }
+
+/* ── Input focus ring ────────────────────────────────────── */
+.input-underline {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid #E6DDD4;
+  background: transparent;
+  padding: 10px 0;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  color: #111111;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.input-underline:focus { border-color: #C8946A; }
+.input-underline::placeholder { color: #C8B8AA; }
+
+.input-box {
+  width: 100%;
+  border: 1.5px solid #E6DDD4;
+  border-radius: 6px;
+  background: #FFFFFF;
+  padding: 10px 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  color: #111111;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-box:focus {
+  border-color: #C8946A;
+  box-shadow: 0 0 0 3px rgba(200, 148, 106, 0.12);
+}
+
+/* ── Cinema Quote Block ──────────────────────────────────── */
+.cinema-quote {
+  position: relative;
+  animation: quoteFloat 6s ease-in-out infinite;
+}
+
+.cinema-quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.3em;
+  left: -0.1em;
+  font-family: "Playfair Display", serif;
+  font-size: 5em;
+  line-height: 1;
+  color: #C8946A;
+  opacity: 0.15;
+  pointer-events: none;
+  animation: quoteGlow 4s ease-in-out infinite;
+}
+
+/* ── Instagram card ──────────────────────────────────────── */
+.ig-ring {
+  background: conic-gradient(
+    #f9ce34 0%,
+    #ee2a7b 33%,
+    #6228d7 66%,
+    #f9ce34 100%
+  );
+  border-radius: 50%;
+  animation: igRingSpin 4s linear infinite;
+}
+
+/* ── Button press feedback ───────────────────────────────── */
+.btn-press {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-press:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+/* ── Smooth hover lift ───────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
